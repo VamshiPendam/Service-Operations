@@ -1,0 +1,276 @@
+<template>
+  <main class="dashboard">
+    <div class="dashboard-layout">
+      <div class="dashboard-content">
+        <template if:true={isLoading}>
+          <div class="loading-state">
+            <lightning-spinner
+              alternative-text="Loading dashboard metrics"
+              size="medium"
+            >
+            </lightning-spinner>
+            <span>Loading your service overview...</span>
+          </div>
+        </template>
+
+        <template if:true={errorMessage}>
+          <div class="error-state" role="alert">
+            <lightning-icon
+              icon-name="utility:error"
+              size="small"
+              alternative-text="Error"
+            >
+            </lightning-icon>
+            <span>{errorMessage}</span>
+          </div>
+        </template>
+
+        <template if:true={hasMetrics}>
+          <section class="metrics-section" aria-labelledby="team-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">YOUR WORKFORCE</p>
+                <h2 id="team-heading">Technician availability</h2>
+                <p class="section-description">
+                  A quick read on your team and current capacity.
+                </p>
+              </div>
+              <span class="section-badge">
+                <span class="live-dot"></span>
+                Workforce
+              </span>
+            </div>
+
+            <div class="metric-grid">
+              <template for:each={technicianCards} for:item="card">
+                <article key={card.label} class={card.cardClass}>
+                  <div class="metric-topline">
+                    <span class="metric-icon">
+                      <lightning-icon
+                        icon-name={card.icon}
+                        size="small"
+                        alternative-text=""
+                      >
+                      </lightning-icon>
+                    </span>
+                    <span class="metric-indicator"></span>
+                  </div>
+                  <p class="metric-value">{card.value}</p>
+                  <h3>{card.label}</h3>
+                  <p class="metric-caption">{card.caption}</p>
+                </article>
+              </template>
+            </div>
+          </section>
+
+          <section
+            class="metrics-section operations-section"
+            aria-labelledby="operations-heading"
+          >
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">SERVICE PULSE</p>
+                <h2 id="operations-heading">Operations overview</h2>
+                <p class="section-description">
+                  Current workload and customer coverage.
+                </p>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+              <template for:each={operationCards} for:item="card">
+                <article key={card.label} class={card.cardClass}>
+                  <div class="metric-topline">
+                    <span class="metric-icon">
+                      <lightning-icon
+                        icon-name={card.icon}
+                        size="small"
+                        alternative-text=""
+                      >
+                      </lightning-icon>
+                    </span>
+                    <span class="metric-indicator"></span>
+                  </div>
+                  <p class="metric-value">{card.value}</p>
+                  <h3>{card.label}</h3>
+                  <p class="metric-caption">{card.caption}</p>
+                </article>
+              </template>
+            </div>
+          </section>
+        </template>
+
+        <section
+          class="product-watch-section"
+          aria-labelledby="product-watch-heading"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">PRODUCT CARE</p>
+              <h2 id="product-watch-heading">Product &amp; warranty watch</h2>
+              <p class="section-description">
+                Active registrations and warranties nearing their end date.
+              </p>
+            </div>
+          </div>
+
+          <div class="watch-grid">
+            <article
+              class="watch-panel"
+              aria-labelledby="available-products-heading"
+            >
+              <div class="watch-panel-heading">
+                <span class="watch-panel-icon products-icon">
+                  <lightning-icon
+                    icon-name="standard:product"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <div>
+                  <h3 id="available-products-heading">Available products</h3>
+                  <p>Active product registrations</p>
+                </div>
+                <span class="watch-count">{availableProductCount}</span>
+              </div>
+
+              <template if:true={availableProductsLoading}>
+                <div class="watch-state">
+                  <lightning-spinner
+                    alternative-text="Loading available products"
+                    size="small"
+                  >
+                  </lightning-spinner>
+                </div>
+              </template>
+              <template if:true={availableProductsErrorMessage}>
+                <div class="watch-state watch-error" role="alert">
+                  {availableProductsErrorMessage}
+                </div>
+              </template>
+              <template if:true={hasAvailableProducts}>
+                <div class="watch-list">
+                  <template for:each={availableProducts} for:item="product">
+                    <article class="watch-item" key={product.recordId}>
+                      <span class="watch-item-mark">
+                        <lightning-icon
+                          icon-name="utility:package"
+                          size="x-small"
+                          alternative-text=""
+                        >
+                        </lightning-icon>
+                      </span>
+                      <div class="watch-item-details">
+                        <h4>{product.productName}</h4>
+                        <p>
+                          {product.productCategory} &bull;
+                          {product.customerName}
+                        </p>
+                        <template if:true={product.serialNumber}>
+                          <span class="watch-serial"
+                            >S/N {product.serialNumber}</span
+                          >
+                        </template>
+                      </div>
+                      <span class="product-status">{product.status}</span>
+                    </article>
+                  </template>
+                </div>
+              </template>
+              <template if:true={availableProductsEmpty}>
+                <div class="watch-state watch-empty">
+                  No active product registrations found.
+                </div>
+              </template>
+            </article>
+
+            <article
+              class="watch-panel"
+              aria-labelledby="expiring-products-heading"
+            >
+              <div class="watch-panel-heading">
+                <span class="watch-panel-icon warranty-icon">
+                  <lightning-icon
+                    icon-name="standard:entitlement"
+                    size="small"
+                    alternative-text=""
+                  >
+                  </lightning-icon>
+                </span>
+                <div>
+                  <h3 id="expiring-products-heading">
+                    Warranties expiring soon
+                  </h3>
+                  <p>Active warranties ending in the next 30 days</p>
+                </div>
+                <span class="watch-count">{expiringProductCount}</span>
+              </div>
+
+              <template if:true={expiringProductsLoading}>
+                <div class="watch-state">
+                  <lightning-spinner
+                    alternative-text="Loading expiring warranties"
+                    size="small"
+                  >
+                  </lightning-spinner>
+                </div>
+              </template>
+              <template if:true={expiringProductsErrorMessage}>
+                <div class="watch-state watch-error" role="alert">
+                  {expiringProductsErrorMessage}
+                </div>
+              </template>
+              <template if:true={hasExpiringProducts}>
+                <div class="watch-list">
+                  <template for:each={expiringProducts} for:item="product">
+                    <article class="watch-item" key={product.recordId}>
+                      <span class="watch-item-mark warranty-item-mark">
+                        <lightning-icon
+                          icon-name="utility:shield"
+                          size="x-small"
+                          alternative-text=""
+                        >
+                        </lightning-icon>
+                      </span>
+                      <div class="watch-item-details">
+                        <h4>{product.productName}</h4>
+                        <p>
+                          {product.productCategory} &bull;
+                          {product.customerName}
+                        </p>
+                        <span class="watch-serial">
+                          Ends
+                          <lightning-formatted-date-time
+                            value={product.warrantyEndDate}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                          >
+                          </lightning-formatted-date-time>
+                        </span>
+                      </div>
+                      <span class={product.expiryClass}
+                        >{product.expiryLabel}</span
+                      >
+                    </article>
+                  </template>
+                </div>
+              </template>
+              <template if:true={expiringProductsEmpty}>
+                <div class="watch-state watch-empty">
+                  No active warranties expire within 30 days.
+                </div>
+              </template>
+            </article>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>Service Operations</span>
+          <span>Product care, made clearer.</span>
+        </footer>
+      </div>
+    </div>
+  </main>
+</template>

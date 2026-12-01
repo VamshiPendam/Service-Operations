@@ -1,0 +1,251 @@
+<template>
+  <section class="queue-panel" aria-labelledby="queue-title">
+    <header class="queue-header">
+      <div class="queue-header-main">
+        <div class="queue-heading">
+          <span class="queue-icon">
+            <lightning-icon
+              icon-name="standard:case"
+              size="small"
+              alternative-text="Service requests"
+            >
+            </lightning-icon>
+          </span>
+          <div>
+            <p class="queue-kicker">ACTION CENTER</p>
+            <h2 id="queue-title">Open requests</h2>
+          </div>
+        </div>
+        <lightning-button
+          label="New request"
+          title="Create a service request"
+          icon-name="utility:add"
+          variant="brand"
+          onclick={handleOpenCreateForm}
+        >
+        </lightning-button>
+      </div>
+      <p class="queue-subtitle">Oldest active requests first</p>
+    </header>
+
+    <nav class="object-navigation" aria-label="Service and asset records">
+      <header class="navigation-header">
+        <span class="navigation-mark">
+          <lightning-icon
+            icon-name="utility:apps"
+            size="x-small"
+            alternative-text=""
+          >
+          </lightning-icon>
+        </span>
+        <div>
+          <p class="navigation-label">WORKSPACE</p>
+          <h3>Go to a workspace</h3>
+          <p class="navigation-description">
+            Jump straight to the records you need.
+          </p>
+        </div>
+      </header>
+      <div class="object-link-grid">
+        <template for:each={objectLinks} for:item="objectLink">
+          <button
+            key={objectLink.objectApiName}
+            class="object-link-card"
+            title={objectLink.label}
+            aria-label={objectLink.label}
+            data-object-api-name={objectLink.objectApiName}
+            onclick={handleObjectNavigation}
+          >
+            <span class="object-link-icon">
+              <lightning-icon
+                icon-name={objectLink.iconName}
+                size="small"
+                alternative-text=""
+              >
+              </lightning-icon>
+            </span>
+            <span class="object-link-copy">
+              <span class="object-link-title">{objectLink.label}</span>
+              <span class="object-link-description">
+                {objectLink.description}
+              </span>
+            </span>
+            <lightning-icon
+              class="object-link-arrow"
+              icon-name="utility:chevronright"
+              size="xx-small"
+              alternative-text=""
+            >
+            </lightning-icon>
+          </button>
+        </template>
+      </div>
+    </nav>
+
+    <template if:true={isLoading}>
+      <div class="queue-state">
+        <lightning-spinner
+          alternative-text="Loading open service requests"
+          size="small"
+        >
+        </lightning-spinner>
+        <span>Loading work queue...</span>
+      </div>
+    </template>
+
+    <template if:true={errorMessage}>
+      <div class="queue-error" role="alert">
+        <lightning-icon
+          icon-name="utility:error"
+          size="x-small"
+          alternative-text="Error"
+        >
+        </lightning-icon>
+        <span>{errorMessage}</span>
+      </div>
+    </template>
+
+    <template if:true={hasRequests}>
+      <ol class="request-list">
+        <template for:each={requests} for:item="request">
+          <li key={request.requestId} class="request-item">
+            <div class="request-topline">
+              <span class="service-type">{request.serviceType}</span>
+              <span class={request.statusClass}>{request.status}</span>
+            </div>
+            <h3>{request.requestName}</h3>
+            <p class="request-customer">
+              <lightning-icon
+                icon-name="utility:contact"
+                size="xx-small"
+                alternative-text=""
+              >
+              </lightning-icon>
+              <span>{request.customerName}</span>
+            </p>
+            <div class="request-details">
+              <span>
+                <lightning-icon
+                  icon-name="utility:people"
+                  size="xx-small"
+                  alternative-text=""
+                >
+                </lightning-icon>
+                {request.technicianName}
+              </span>
+              <span>
+                <lightning-icon
+                  icon-name="utility:event"
+                  size="xx-small"
+                  alternative-text=""
+                >
+                </lightning-icon>
+                {request.requestDate}
+              </span>
+            </div>
+          </li>
+        </template>
+      </ol>
+      <p class="queue-footnote">{requestCountLabel}</p>
+    </template>
+
+    <template if:true={isEmpty}>
+      <div class="queue-empty">
+        <span class="empty-check">
+          <lightning-icon
+            icon-name="utility:check"
+            size="small"
+            alternative-text=""
+          >
+          </lightning-icon>
+        </span>
+        <h3>All caught up</h3>
+        <p>There are no open service requests right now.</p>
+      </div>
+    </template>
+  </section>
+
+  <template if:true={showCreateForm}>
+    <div class="modal-backdrop">
+      <section
+        class="create-request-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-request-title"
+      >
+        <header class="intake-header">
+          <div>
+            <p class="queue-kicker">NEW INTAKE</p>
+            <h2 id="create-request-title">Create service request</h2>
+            <p>Capture the customer issue and service details.</p>
+          </div>
+          <lightning-button-icon
+            icon-name="utility:close"
+            alternative-text="Close form"
+            title="Close form"
+            onclick={handleCloseCreateForm}
+          >
+          </lightning-button-icon>
+        </header>
+
+        <lightning-record-edit-form
+          class="intake-form"
+          object-api-name={serviceRequestObject}
+          onsuccess={handleFormSuccess}
+          onerror={handleFormError}
+        >
+          <lightning-messages></lightning-messages>
+          <template if:true={formErrorMessage}>
+            <p class="intake-error" role="alert">{formErrorMessage}</p>
+          </template>
+
+          <div class="field-grid">
+            <lightning-input-field
+              field-name={nameField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={contactField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={productRegistrationField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={warrantyField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={serviceTypeField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={serviceStatusField}
+              value={defaultStatus}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={requestDateField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={assignedTechnicianField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={serviceLocationField}
+            ></lightning-input-field>
+            <lightning-input-field
+              field-name={issueDescriptionField}
+            ></lightning-input-field>
+          </div>
+
+          <footer class="form-actions">
+            <lightning-button label="Cancel" onclick={handleCloseCreateForm}>
+            </lightning-button>
+            <lightning-button
+              type="submit"
+              label="Save request"
+              icon-name="utility:save"
+              variant="brand"
+            >
+            </lightning-button>
+          </footer>
+        </lightning-record-edit-form>
+      </section>
+    </div>
+  </template>
+</template>
