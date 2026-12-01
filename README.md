@@ -1,2 +1,9 @@
 # Service-Operations
-It is a Salesforce-based project that manages product registrations, warranties, technicians, service requests, repairs and service operations through automation.
+It is a Salesforce-based service operations project designed to manage the complete product warranty and service process. It handles product registrations, warranty creation, technician assignment, service requests, service appointments, repairs, spare parts and service charges. It uses Salesforce Flows, Apex and Lightning Web Components to simplify operations, automate tasks and provide an easy-to-use interface for efficient service management.
+
+
+## 📄 Documentation
+[Click Here to View Documentation](YOUR_DOCUMENTATION_LINK)
+
+## 🎥 Demo Video
+[Watch Demo Video](YOUR_VIDEO_LINK)
