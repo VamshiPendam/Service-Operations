@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Actual_Charge</fullName>
+    <active>true</active>
+    <errorConditionFormula>Actual_Charge__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Actual_Charge__c</errorDisplayField>
+    <errorMessage>Actual service charge cannot be negative.</errorMessage>
+</ValidationRule>

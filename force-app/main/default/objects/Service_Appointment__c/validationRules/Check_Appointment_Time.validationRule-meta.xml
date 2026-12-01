@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Appointment_Time</fullName>
+    <active>true</active>
+    <description>Prevent invalid appointment timings.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Appointment_Start__c)),
+    NOT(ISBLANK(Appointment_End__c)),
+    Appointment_End__c &lt;= Appointment_Start__c
+)</errorConditionFormula>
+    <errorDisplayField>Appointment_End__c</errorDisplayField>
+    <errorMessage>Appointment end time must be after appointment start time.</errorMessage>
+</ValidationRule>

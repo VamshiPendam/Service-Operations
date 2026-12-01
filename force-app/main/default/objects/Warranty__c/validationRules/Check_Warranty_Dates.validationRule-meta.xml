@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Warranty_Dates</fullName>
+    <active>true</active>
+    <description>Ensure that warranty end date is later than warranty start date.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Warranty_Start_Date__c)),
+    NOT(ISBLANK(Warranty_End_Date__c)),
+    Warranty_End_Date__c &lt;= Warranty_Start_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Warranty_End_Date__c</errorDisplayField>
+    <errorMessage>Warranty end date must be after warranty start date.</errorMessage>
+</ValidationRule>

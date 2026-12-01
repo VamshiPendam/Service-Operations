@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Check_Parts_Charge</fullName>
+    <active>true</active>
+    <errorConditionFormula>Parts_Charge__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Parts_Charge__c</errorDisplayField>
+    <errorMessage>Parts charge cannot be negative.</errorMessage>
+</ValidationRule>
