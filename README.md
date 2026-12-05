@@ -7,3 +7,5 @@ It is a Salesforce-based service operations project designed to manage the compl
 
 ## 🎥 Demo Video
 [Watch Demo Video](https://drive.google.com/drive/folders/1LozLHFodkm81pkh99LkMzIIpR0rdMRaj?usp=drive_link)
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/58cb94ec-e020-4c1d-8083-f9c9f285680b" />
