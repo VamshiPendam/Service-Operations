@@ -8,4 +8,17 @@ It is a Salesforce-based service operations project designed to manage the compl
 ## 🎥 Demo Video
 [Watch Demo Video](https://drive.google.com/drive/folders/1LozLHFodkm81pkh99LkMzIIpR0rdMRaj?usp=drive_link)
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/58cb94ec-e020-4c1d-8083-f9c9f285680b" />
+
+## 🛠️ SERVICE OPERATIONS INTERFACE
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/58cb94ec-e020-4c1d-8083-f9c9f285680b"
+       width="85%" alt="Service Operations Interface - Screen 1" />
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3ff0721e-66e0-4158-ac93-ab4e22e0dc2e"
+       width="85%" alt="Service Operations Interface - Screen 2" />
+</p>
+
+
